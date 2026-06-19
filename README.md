@@ -80,20 +80,20 @@ docker compose exec backend python seed.py
 
 ### 1. PostgreSQL
 
-Create a database and user (example):
+You need a running PostgreSQL server with a database named `inventory`.
+
+> 📖 **Full from-scratch instructions (install, create role/db, verify,
+> troubleshoot) are in [docs/POSTGRES_SETUP.md](docs/POSTGRES_SETUP.md).**
+
+Quickest path — run Postgres in Docker while developing the apps natively:
 
 ```bash
-createdb inventory
-# or with psql:
-# CREATE DATABASE inventory;
-```
-
-You can also just run Postgres in Docker while developing the apps natively:
-
-```bash
-docker run --name inv-pg -e POSTGRES_PASSWORD=postgres \
+docker run --name inv-pg -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres \
   -e POSTGRES_DB=inventory -p 5432:5432 -d postgres:16-alpine
 ```
+
+Or install it natively (macOS): `brew install postgresql@16 && brew services start postgresql@16`
+— see the setup doc for the role/database step.
 
 ### 2. Backend (FastAPI)
 
