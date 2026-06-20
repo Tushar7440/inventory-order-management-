@@ -33,7 +33,7 @@ def _init_db(retries: int = 10, delay: float = 2.0) -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    _init_db()
+    # Database initialization disabled for now
     yield
 
 
