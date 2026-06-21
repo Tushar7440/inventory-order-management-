@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
@@ -33,7 +34,7 @@ def _init_db(retries: int = 10, delay: float = 2.0) -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Database initialization disabled for now
+    _init_db()
     yield
 
 
@@ -51,6 +52,9 @@ app.include_router(products.router)
 app.include_router(customers.router)
 app.include_router(orders.router)
 
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/api/health")
 
 @app.get("/api/health", tags=["health"])
 def health():
